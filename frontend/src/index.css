@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base resets ──────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #0d1117;
+  color: #e6edf3;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Mapbox overrides ─────────────────────────────────────────────────────── */
+.mapboxgl-ctrl-bottom-left .mapboxgl-ctrl-attrib {
+  background: rgba(13, 17, 23, 0.75);
+  backdrop-filter: blur(4px);
+  border-radius: 6px;
+  color: #8b949e;
+  font-size: 10px;
+}
+
+.mapboxgl-ctrl-group {
+  background: #161b22 !important;
+  border: 1px solid #30363d !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.mapboxgl-ctrl-group button {
+  background: transparent !important;
+  color: #8b949e !important;
+  border-bottom: 1px solid #30363d !important;
+}
+
+.mapboxgl-ctrl-group button:last-child {
+  border-bottom: none !important;
+}
+
+.mapboxgl-ctrl-group button:hover {
+  background: #1c2330 !important;
+  color: #e6edf3 !important;
+}
+
+.mapboxgl-ctrl-icon {
+  filter: invert(0.6);
+}
+
+/* ── Custom map marker ────────────────────────────────────────────────────── */
+.energy-marker {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marker-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #f0a500;
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.marker-dot {
+  width: 10px;
+  height: 10px;
+  background: #f0a500;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #f0a50088;
+}
+
+@keyframes ping {
+  0%   { transform: scale(1);   opacity: 0.5; }
+  75%  { transform: scale(1.6); opacity: 0;   }
+  100% { transform: scale(1.6); opacity: 0;   }
+}
+
+/* ── Scrollbar styling ────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #484f58;
+}
